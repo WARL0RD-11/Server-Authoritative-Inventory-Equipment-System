@@ -1,4 +1,4 @@
-# Crater — Server-Authoritative Inventory & Equipment System
+# Server-Authoritative Inventory & Equipment System
 
 **Unreal Engine 5 | C++ | Lyra Starter Game | Gameplay Ability System | Multiplayer**
 
@@ -8,8 +8,6 @@ The central engineering decision was to keep **Lyra as the source of truth for i
 
 **Developer:** [Nishant Verma](https://github.com/WARL0RD-11)  
 **Portfolio:** [nishantverma11-portfolio.vercel.app](https://nishantverma11-portfolio.vercel.app/) | [LinkedIn](https://www.linkedin.com/in/nishant-verma-bb40b2247/)
-
-<!-- Optional: insert a screenshot or GIF of the inventory showcase here after adding the media to the repository. -->
 
 ## Table of Contents
 
@@ -310,19 +308,22 @@ sequenceDiagram
     participant UI as Client Widget
     participant GC as Client Grid Component
     participant GS as Server Grid Component
+
     UI->>GC: RequestMoveItem(Item, X, Y)
     GC->>GS: ServerMoveItem
     GS->>GS: Check authority and item ownership
     GS->>GS: Validate bounds and overlap
+
     alt Valid placement
         GS->>GS: Update entry and MarkGridChanged
         GS-->>GC: Replicate GridEntries
         GC->>UI: OnRep_GridEntries / OnGridChanged
         UI->>UI: RebuildGrid
     else Rejected
-        Note over GS,UI: No placement mutation; no explicit rejection response in current API
+        Note over UI,GS: No placement mutation.<br/>No explicit rejection response in current API.
     end
 ```
+
 
 ### Replicated state
 
