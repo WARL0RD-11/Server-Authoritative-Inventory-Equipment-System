@@ -382,7 +382,7 @@ The movement bridge cannot assume that the Ability System Component is available
 The source paths below correspond to the custom `CraterHW` namespace/directory used in C++ includes. The export contains the contents of this directory rather than a complete Lyra project.
 
 ```text
-CraterHW/
+
 ├── Abilities/
 │   ├── GA_CraterThrowGrenade.{h,cpp}
 │   └── GA_CraterUseHealingBelt.{h,cpp}
